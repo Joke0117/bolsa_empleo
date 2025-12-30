@@ -1,0 +1,256 @@
+/* --- VARIABLES ESTÁNDAR --- */
+:root {
+    --color-primary: #005CA4;
+    --color-primary-dark: #004a85;
+    --color-accent: #FFCC00;
+    --color-success: #10b981;
+    --color-danger: #dc3545;
+    --color-info: #0288d1;
+    --bg-primary: #f8fafc;
+    --bg-card: #ffffff;
+    --border-color: #cbd5e1;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* --- BASE Y RESET --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.contenido-principal {
+    padding: 32px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* --- TÍTULO --- */
+.titulo-principal-wrapper h1 {
+    color: var(--color-primary);
+    margin: 0 0 30px 0;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--color-accent);
+    font-weight: 700;
+    font-size: 1.85rem;
+    display: inline-block;
+}
+
+/* --- FORMULARIO CONTENEDOR --- */
+#formRegistroEmpresa {
+    padding: 40px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: var(--bg-card);
+    box-shadow: var(--shadow-md);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 30px;
+}
+
+/* Contenedores de cada campo */
+#formRegistroEmpresa p {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* --- LABELS AL 100% --- */
+#formRegistroEmpresa label {
+    display: block;
+    width: 100%;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+#formRegistroEmpresa label.req::after {
+    content: " *";
+    color: var(--color-danger);
+}
+
+/* --- INPUTS Y SELECTS (CORREGIDOS) --- */
+#formRegistroEmpresa input[type="text"],
+#formRegistroEmpresa input[type="email"],
+#formRegistroEmpresa input[type="url"],
+#formRegistroEmpresa select {
+    width: 100%;
+    height: 44px; /* Altura estandarizada */
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #334155;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+#formRegistroEmpresa select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    cursor: pointer;
+}
+
+/* Efecto Focus */
+#formRegistroEmpresa input:focus,
+#formRegistroEmpresa select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 92, 164, 0.15);
+}
+
+/* Placeholders */
+::placeholder {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+/* --- SECCIÓN DE DOCUMENTOS (CARD) --- */
+.card-documentos {
+    margin-top: 35px;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-header-estilo {
+    background-color: #f0f9ff;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #bae6fd;
+}
+
+.card-header-estilo i {
+    font-size: 1.4rem;
+    color: var(--color-info);
+}
+
+.card-header-estilo h6 {
+    margin: 0;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.card-header-estilo p {
+    margin: 2px 0 0 0 !important;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.card-body-estilo {
+    padding: 25px;
+    background-color: #fff;
+}
+
+.file-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* Inputs de tipo File */
+input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background: #f8fafc;
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
+}
+
+/* --- CHECKBOX POLÍTICA --- */
+.checkbox-group {
+    background-color: #f1f5f9;
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.checkbox-group label {
+    margin: 0 !important;
+    width: auto !important; /* El label del checkbox no debe ser 100% */
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+
+/* --- BOTÓN DE REGISTRO --- */
+.form-button-group {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.button_blue {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    padding: 14px 45px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 10px rgba(0, 92, 164, 0.2);
+}
+
+.button_blue:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 92, 164, 0.3);
+    filter: brightness(1.1);
+}
+
+.button_blue i {
+    font-size: 1.1rem;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .contenido-principal {
+        padding: 20px;
+    }
+    .form-grid, .file-grid {
+        grid-template-columns: 1fr;
+    }
+    #formRegistroEmpresa {
+        padding: 25px;
+    }
+}
